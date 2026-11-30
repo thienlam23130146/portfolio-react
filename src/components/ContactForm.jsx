@@ -71,7 +71,7 @@ export function ContactForm() {
           id="name"
           name="name"
           type="text"
-          placeholder="Nguyễn Văn A"
+          placeholder="------"
           value={form.name}
           onChange={update}
           aria-invalid={Boolean(errors.name)}
