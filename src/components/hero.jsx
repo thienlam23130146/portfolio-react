@@ -27,7 +27,8 @@ export default function Hero({
           </h2>
 
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-            Mình yêu thích phát triển ứng dụng web, xử lý dữ liệu cảm biến và xây dựng các hệ thống nhúng — IoT. Đây là nơi mình lưu giữ các dự án cá nhân, thí nghiệm kỹ thuật và mã nguồn đã thực hiện.
+            <p>Sinh viên ngành Vật lý - Vật lý kỹ thuật</p>
+            <p>Đam mê kỹ thuật, xây dựng web và nghệ thuật. Luôn tìm tòi và học hỏi các công nghệ mới mỗi ngày. Kỹ thuật mang nét đẹp nghệ thuật và nghệ thuật cũng ẩn chưa kỹ thuật!!!</p>
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -35,7 +36,7 @@ export default function Hero({
               href="#projects"
               className="inline-flex items-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
             >
-              Xem dự án ({totalProjects})
+              Xem dự án
             </a>
             <a
               href="#contact"
