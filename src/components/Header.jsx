@@ -15,7 +15,7 @@ export default function Header() {
           href="#projects"
           className="text-left transition hover:opacity-85"
         >
-          <h1 className="!m-0 text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="m-0! text-2xl font-bold tracking-tight sm:text-3xl">
             Dự án của mình
           </h1>
         </a>

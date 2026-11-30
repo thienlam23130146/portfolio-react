@@ -134,3 +134,41 @@ code {
 .dark h2 {
   color: #bbdbff;
 }
+
+/* animation cho projectlist */
+@keyframes project-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.project-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: project-marquee-scroll 30s linear infinite;
+}
+
+.project-marquee-group:hover .project-marquee-track,
+.project-marquee-group:focus-within .project-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
