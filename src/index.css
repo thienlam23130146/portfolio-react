@@ -42,9 +42,10 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #9ca3af;
-    --text-h: #f3f4f6;
+    --text-h: #10417c;
     --bg: #16171d;
-    --border: #2e303a;
+    /* --border: #2e303a; */
+    --border: #5c595936;
     --code-bg: #1f2028;
     --accent: #c084fc;
     --accent-bg: rgba(192, 132, 252, 0.15);
@@ -123,4 +124,13 @@ code {
   height: 3rem; 
   margin: .5rem 0; 
   background: #e2e8f0; 
+}
+
+.dark {
+  --text-h: #bbdbff;
+}
+
+.dark h1,
+.dark h2 {
+  color: #bbdbff;
 }

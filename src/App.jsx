@@ -31,14 +31,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
-      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-        <Header />
+      <Header />
 
-        <main className="mt-8 space-y-14">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <main className="space-y-14">
           <section
             id="projects"
             aria-labelledby="projects-heading"
-            className="space-y-6 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
+            className="scroll-mt-24 space-y-6 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
           >
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="text-left">
@@ -66,16 +66,18 @@ export default function App() {
             <ProjectList projects={shownProjects} />
           </section>
 
-          <LineChart
-            seriesList={measurementSeries}
-            activeSeries={activeSeries}
-            onSelectSeries={setSelectedSeriesId}
-          />
+          <div id="measurements" className="scroll-mt-24">
+            <LineChart
+              seriesList={measurementSeries}
+              activeSeries={activeSeries}
+              onSelectSeries={setSelectedSeriesId}
+            />
+          </div>
 
           <section
             id="github-repos"
             aria-labelledby="github-heading"
-            className="space-y-6 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
+            className="scroll-mt-24 space-y-6 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
           >
             <div className="text-left">
               <p className="text-xs font-semibold tracking-wider text-amber-600 uppercase dark:text-amber-400">
@@ -94,7 +96,7 @@ export default function App() {
           <section
             id="contact"
             aria-labelledby="contact-heading"
-            className="space-y-6 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
+            className="scroll-mt-24 space-y-6 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/50"
           >
             <div className="text-left">
               <p className="text-xs font-semibold tracking-wider text-amber-600 uppercase dark:text-amber-400">
