@@ -16,7 +16,7 @@ export default function Hero({
         {/* Cột trái: Giới thiệu bản thân */}
         <div className="flex-1">
           <p className="text-xs font-semibold tracking-wider text-amber-600 uppercase dark:text-amber-400">
-            Portfolio &amp; Kỹ thuật
+            Kỹ sư vật lý
           </p>
 
           <h2

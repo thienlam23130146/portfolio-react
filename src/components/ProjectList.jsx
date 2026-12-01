@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { ProjectCard } from './ProjectCard.jsx';
+import ProjectDialog from './ProjectDialog.jsx';
 
 const STEP_INTERVAL_MS = 2000;
 
