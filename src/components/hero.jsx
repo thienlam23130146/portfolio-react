@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import avataThienLam from '../images/thienlam.png';
+
 
 export default function Hero({
   totalProjects = 0,
-  avatarSrc = avataThienLam,
+  avatarSrc = '/images/thienlam.png',
   avatarAlt = 'Thiên Lam avata',
 }) {
   const [imgError, setImgError] = useState(false);
