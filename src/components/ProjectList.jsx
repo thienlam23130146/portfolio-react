@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ProjectCard } from './ProjectCard.jsx';
 import ProjectDialog from './ProjectDialog.jsx';
 
 const STEP_INTERVAL_MS = 2000;
 
 export default function ProjectList({ projects = [] }) {
+  const [selected, setSelected] = useState(null);
   const scrollerRef = useRef(null);
   const trackRef = useRef(null);
 
@@ -33,11 +34,13 @@ export default function ProjectList({ projects = [] }) {
     scroller.addEventListener('focusout', handleResume);
 
     const timer = window.setInterval(() => {
-      if (paused) return;
+      if (paused || selected) return;
 
       const firstCard = track.firstElementChild;
       const gap = parseFloat(getComputedStyle(track).gap) || 24;
-      const step = firstCard ? firstCard.getBoundingClientRect().width + gap : 320;
+      const step = firstCard
+        ? firstCard.getBoundingClientRect().width + gap
+        : 320;
 
       const maxScrollLeft = scroller.scrollWidth - scroller.clientWidth;
       if (maxScrollLeft <= 0) return;
@@ -56,7 +59,7 @@ export default function ProjectList({ projects = [] }) {
       scroller.removeEventListener('focusin', handlePause);
       scroller.removeEventListener('focusout', handleResume);
     };
-  }, [projects]);
+  }, [projects, selected]);
 
   if (projects.length === 0) {
     return (
@@ -67,25 +70,26 @@ export default function ProjectList({ projects = [] }) {
   }
 
   return (
-    <div
-      ref={scrollerRef}
-      className="no-scrollbar relative overflow-x-auto scroll-smooth pb-2"
-    >
+    <>
       <div
-        ref={trackRef}
-        className="flex w-max items-stretch gap-6"
+        ref={scrollerRef}
+        className="no-scrollbar relative scroll-smooth overflow-x-auto pb-2"
       >
-        {projects.map((p) => (
-          <div
-            key={p.id}
-            className="flex h-auto w-72 shrink-0 sm:w-80 md:w-96"
-          >
-            <div className="w-full">
-              <ProjectCard project={p} />
+        <div ref={trackRef} className="flex w-max items-stretch gap-6">
+          {projects.map((p) => (
+            <div
+              key={p.id}
+              className="flex h-auto w-72 shrink-0 sm:w-80 md:w-96"
+            >
+              <div className="w-full">
+                <ProjectCard project={p} onOpen={setSelected} />
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
+
+      <ProjectDialog project={selected} onClose={() => setSelected(null)} />
+    </>
   );
 }

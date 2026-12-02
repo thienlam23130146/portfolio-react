@@ -1,11 +1,28 @@
 import { useState } from 'react';
 
-export function ProjectCard({ project }) {
+export function ProjectCard({ project, onOpen }) {
   const [imgError, setImgError] = useState(false);
   const tags = project.tags ?? [];
 
+  const handleOpen = () => {
+    onOpen?.(project);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleOpen();
+    }
+  };
+
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-800">
+    <article
+      role="button"
+      tabIndex={0}
+      onClick={handleOpen}
+      onKeyDown={handleKeyDown}
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-amber-500/50 hover:shadow-md focus:outline-2 focus:outline-amber-500 dark:border-slate-800 dark:bg-slate-800 dark:hover:border-amber-400/50"
+    >
       <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-100 dark:bg-slate-900">
         {project.image && !imgError ? (
           <img
@@ -23,7 +40,7 @@ export function ProjectCard({ project }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5 text-left">
-        <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
+        <h3 className="text-lg font-semibold text-slate-900 group-hover:text-amber-700 dark:text-slate-100 dark:group-hover:text-amber-300">
           {project.title}
         </h3>
 
